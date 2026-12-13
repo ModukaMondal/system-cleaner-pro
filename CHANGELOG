@@ -1,0 +1,66 @@
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20WSL2-0A66C2?style=for-the-badge)](#)
+[![Version](https://img.shields.io/badge/Version-5.3-2EA44F?style=for-the-badge)](#)
+[![Release](https://img.shields.io/badge/Release-v5.3%20Ready-8A2BE2?style=for-the-badge)](#)
+[![UI](https://img.shields.io/badge/UI-CustomTkinter-FF6F00?style=for-the-badge)](#)
+
+# 📜 CHANGELOG — System Cleaner Pro
+
+All notable updates, fixes, and cross-platform improvements for **System Cleaner Pro** are tracked below.
+
+---
+
+## 🚀 [5.3] — Latest Release
+
+### 🆕 Release & Cross-Platform Updates (v5.2.2 → v5.3)
+- **📜 MIT License Adoption (`LICENSE` & `assets/LICENSE.txt`):** Adopted the MIT License (`Copyright (c) 2026 MODUKA MONDAL`) with canonical license text embedded via `modules/license_text.py` and an in-app themed viewer (`modules/license_viewer.py`) accessible from the About page.
+- **🔍 Explorer & Search History Cleanup (`modules/explorer_history.py`):** Added support for clearing `TypedPaths` registry entries, Jump List files, and stale Explorer cache files with safe Explorer restart and locked/in-use file handling.
+- **🧰 Developer, Coder & AI Tool Cache Scanning (`modules/dev_tool_caches.py`):** Added developer/coder/AI tool cache target collection, source-tree SHA-256 hashing (`tree_sha256`), and vendor-matched GPU/CPU cache category selection (`keys_for_vendors`).
+- **🔐 Manifest & Local File Integrity Verification (`modules/integrity_verify.py` & `scripts/generate_checksums.py`):** Added bounded manifest validation, safe relative path and symlink/regular-file checks, `sums_file_sha256` cross-checking against `version.json`, and SHA-256 verification across release artifacts.
+- **📦 Updated Release Artifacts & Manifests:** Prepared `SystemCleanerPro.exe`, `SystemCleanerPro` (Linux), `version.json`, and `SHA256SUMS.json` for `C:\dist` staging and GitLab distribution.
+
+### 🔧 Fixes & Stability Improvements
+- **📜 Frozen-Build License Viewer & Test Coverage (`modules/license_viewer.py`, `modules/license_text.py`, `tests/test_license_viewer.py`):** Ensured the About page MIT License viewer works consistently across source runs and frozen Windows/Linux binaries with read-only display, clipboard copy, theme palette support, and regression tests.
+- **🛡️ Safe Path & Cancel-Aware Integrity Checks (`modules/integrity_verify.py`):** Guarded against unsafe paths, symlinks, unreadable files, and user cancellation during checksum verification.
+
+---
+
+## 📦 [5.2.2] — Previous Release
+
+### 🆕 Latest v5.2.2 Build, Manifest Sync & GitLab Push (12/12/2026 — Version 5.2.2)
+- **🐧 Native Linux Build & SHA-256 Checksums (`dist/linux/SystemCleanerPro` & `dist/SystemCleanerPro-v5.2.2-Linux.tar.gz`):** Built standalone Linux x86_64 ELF binary (`SystemCleanerPro`) and release archive (`29,866,130` bytes) on Ubuntu / WSL2 (`Python 3.12.16`) after passing all 754 unit/regression tests (`QA SUMMARY: PASS`) with `python3.12-dev` and `libpython3.12-dev` installed (`54ff27bd86be21b7755f41ac76cbf6d8b5714c4f839d024a7c986b8a80c96c72` for `SystemCleanerPro` and `feb650297c493d36723fe40fd0205b05939e32756eb6eddcf73ed90371de2ea6` for `SystemCleanerPro-v5.2.2-Linux.tar.gz`).
+- **🔄 Unified Cross-Platform Manifests (`version.json` & `SHA256SUMS.json`):** Updated both `version.json` and `SHA256SUMS.json` to include Windows (`SystemCleanerPro.exe`, SHA-256: `922bf940f1e1a8b12e6e8308aff828f6bf8a800cad9b88745343a44ed0a52486`) and Linux (`SystemCleanerPro`, SHA-256: `54ff27bd86be21b7755f41ac76cbf6d8b5714c4f839d024a7c986b8a80c96c72`) entries for synchronized GitLab update checks.
+- **🚀 GitLab `main` & Git LFS Push (`C:\dist`):** Committed (`ec82f0b`) and pushed `SHA256SUMS.json`, `SystemCleanerPro`, `SystemCleanerPro.exe`, and `version.json` to `https://gitlab.com/system-cleaner-pro/system-cleaner-pro.git` (`main` branch) with Git LFS objects (`100% (4/4), 56 MB`).
+- **🛠️ Identified Linux Temp-Cleanup Bug (`sys._MEIPASS`):** Identified that cleaning `/tmp` on a frozen Linux one-file binary can remove the active `/tmp/_MEI*` runtime directory and trigger a `TclError` (`couldn't read file "/tmp/_MEI.../_tk_data/msgbox.tcl": no such file or directory`), requiring runtime path exclusion and `TclError` handling.
+
+### 🆕 Latest v5.2.2 Linux Build, Manifest Sync & `C:\dist` Release Staging (10/12/2026 — Version 5.2.2)
+- **🐧 Native Linux ELF Build (`dist/linux/SystemCleanerPro` & `dist/SystemCleanerPro`):** Built standalone Linux x86_64 ELF executable (`SystemCleanerPro`) on Ubuntu `resolute` / WSL2 (`Python 3.12.16`, `PyInstaller 6.22.3`, `libpython3.12`) after passing all 715 unit/regression tests (`QA SUMMARY: PASS`), and staged `SystemCleanerPro` (`29,076 KB`) in `C:\dist` alongside `SystemCleanerPro.exe` (`25,976 KB`).
+- **🔐 Synchronized SHA-256 Checksums (`SHA256SUMS.json` & `version.json`):** Updated release manifests with verified SHA-256 checksums for `SystemCleanerPro.exe` (`823d99bf52a3d27f285d162c66bb76ef9bc9eec5ba430cde9dd75d1484c4fc88`) and Linux `SystemCleanerPro` (`791e652198ec9b1300095255f0a5e97cc7b4dcb40e7753eef21f961d116f9281`).
+- **🧪 Live Linux Desktop Execution Verification:** Executed the built Linux binary directly in Ubuntu/WSL2, confirmed `sha256sum` integrity (`OK`), and verified live cleaner execution (`460` files processed, `269` folders processed, `20` items skipped, `27.45 MB` space processed) with unsupported Recycle Bin / Trash cleanly skipped (`Not supported on this platform; skipped.`).
+- **📂 `C:\dist` Release Folder Staging for GitLab Sync:** Staged `SystemCleanerPro.exe`, `SystemCleanerPro`, `SHA256SUMS.json`, `version.json`, `README.md`, `CHANGELOG`, `LICENSE`, `.gitattributes`, and `.gitignore` inside `C:\dist` for GitLab push.
+
+### 🆕 Build, Signing & Release Staging Updates (30/11/2026 — Same Version 5.2.2)
+- **✍️ Windows Binary Re-Signed & Timestamped (`CN=System Cleaner Pro, O=ModukaMondal, C=IN`):** Re-signed `SystemCleanerPro.exe` with local Authenticode certificate (`58A0865B8D84A317847EE0A29A5F0D69DD2D3B96`) and DigiCert timestamp server (`http://timestamp.digicert.com`), verified `Status: Valid` with timestamp `05/08/2026 05:30:00`.
+- **🐧 Fresh Native Linux Binary (`dist/SystemCleanerPro`):** Built standalone Linux executable (`35,388 KB` / `35M`, executable `-rwxrwxrwx`) via `./build_linux.sh` in Ubuntu/WSL2 (`Python 3.14.4`, `GCC 15.2.0`), verified `./dist/SystemCleanerPro --help`, and recorded SHA-256 checksum `da1ded67892836d5fd474c562404ccda01498667b2708382cbdc8b0f50a44fd9`.
+- **🧪 Live Linux Cleaner & Snapshot Verification:** Ran `System Cleaner Pro 5.2.2` in Standard Mode (`Windows · Linux maintenance suite`) with cleanup completing cleanly (`31` files processed, `72` folders processed, `20` items skipped, `9.23 MB` space processed), skipping unsupported platform Recycle Bin / Trash (`Not supported on this platform; skipped.`), and committing the run snapshot.
+- **📂 `C:\dist` Release Folder Staging:** Updated `C:\dist` with `SystemCleanerPro.exe`, `SystemCleanerPro` (Linux binary), `SHA256SUMS.json`, and `version.json` alongside repository/LFS files (`.gitattributes`, `.gitignore`, `CHANGELOG`, `README.md`) for GitLab sync.
+
+### ✨ Added & Highlights
+- **✍️ Signed Windows Release & Trusted Timestamping:** Signed standalone Windows binary (`SystemCleanerPro.exe`) with Authenticode (`CN=System Cleaner Pro`, `O=ModukaMondal`, `C=IN`) and RFC 3161 timestamping via DigiCert (`http://timestamp.digicert.com` / `CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1`, valid through `05/11/2037 05:29:59`).
+- **🐧 Native Linux Build, Live Test & SHA-256 Verification:** Built standalone Linux binary (`SystemCleanerPro`) natively via `build_linux.sh` in Ubuntu/WSL2 (`dist/SystemCleanerPro`, `35,358 KB`), verified live cleaner execution in Linux (`238` files processed, `72` folders processed, `19` items skipped, `11.31 MB` space processed), and synchronized SHA-256 checksums across `SHA256SUMS.json` and `version.json` (`21df3133f9013b4c329f508b91c7f8551ce3688dfdfcbeb987e741dd6f890047` for `SystemCleanerPro.exe` and `c7daf156c6cc9ee6ac3672f06dcf692749647077d24022ed8f0229bb503a40a6` for `SystemCleanerPro`).
+- **🩺 Advanced Disk Health & SMART Diagnostics:** Physical storage health monitoring using Windows Storage Health, SMART, and Linux storage diagnostic interfaces.
+- **🛠️ System Health & Repair:** Integrated SFC, DISM, and CHKDSK workflows on supported Windows systems alongside Linux filesystem diagnostic utilities.
+- **📊 Hardware & Network Monitoring:** Real-time telemetry for CPU, processor cores, RAM/memory, GPU (where supported), storage volumes, and network activity.
+- **⚡ Built-in Internet Speed Test:** Download, upload, and latency testing with Cloudflare public endpoints and optional Ookla `speedtest-cli` integration.
+- **🧹 Advanced Smart Cleaner:** Multi-category cleanup for temporary files, browser caches, Windows web caches, creative app caches, gaming caches, Recycle Bin, and DNS cache.
+- **💾 Storage & File Management:** Duplicate File Finder (SHA-256), Large File Analyzer with size thresholds, and Disk Space Visualizer.
+- **🔐 Privacy & Security Tools:** Browser Extensions Manager, Clipboard Manager, privacy maintenance, and secure drive-wiping utilities.
+- **📦 Application & Startup Management:** App Cleaner, residual-file detection, Bulk Software Uninstaller, Startup Manager (Windows registry, Linux XDG autostart, and user `systemd`), and `winget` software updates.
+- **📋 Execution Logs & Reports:** Maintenance activity logs with exportable diagnostic/maintenance reports.
+- **🎨 UI, Theme & Localization:** Dark/Light theme switching, independent scrollable sidebar, lazy-loaded workspace pages, custom branding (`assets/logo.ico`, `assets/logo.png`), and JSON translation catalogs in `locales/`.
+- **📦 Standalone Packaging & GitLab Sync:** Separate PyInstaller build scripts for Windows (`SystemCleanerPro.exe`) and Linux (`SystemCleanerPro`), lean `dist` artifact cleanup, and GitLab repository synchronization (`main`).
+
+### 🔧 Fixes & Stability Improvements
+- **🗑️ Unsupported Linux / WSL2 Trash Handling:** Resolved `gio: trash` unsupported platform errors so Recycle Bin / Trash is cleanly skipped with clear status and console output (`Not supported on this platform; skipped.`) while cleanup continues without interruption.
+- **🪟 Windows Command Resolution (`WinError 2` / Empty `PATH`):** Hardened command resolution (including `powershell.exe` fallback via `System32` / `Sysnative` / `SystemRoot`) when `PATH` is empty or restricted.
+- **🛡️ `NoneType` Safety:** Fixed `NoneType` / `.replace()` crash paths during command resolution and test execution.
+```[cite: 1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 17, 19, 21]

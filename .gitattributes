@@ -1,0 +1,20 @@
+﻿# Release binaries and executables via Git LFS
+SystemCleanerPro.exe filter=lfs diff=lfs merge=lfs -text
+SystemCleanerPro filter=lfs diff=lfs merge=lfs -text
+*.exe filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.tar.gz filter=lfs diff=lfs merge=lfs -text
+# Release JSON manifests and release metadata via Git LFS
+SHA256SUMS.json filter=lfs diff=lfs merge=lfs -text
+version.json filter=lfs diff=lfs merge=lfs -text
+*.json filter=lfs diff=lfs merge=lfs -text
+*.dtins filter=lfs diff=lfs merge=lfs -text
+# Line-ending rules for cross-platform Windows / WSL / Linux sync
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.md text=auto
+CHANGELOG text=auto
+LICENSE text=auto
+```[cite: 21]
