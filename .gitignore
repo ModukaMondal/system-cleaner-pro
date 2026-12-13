@@ -1,0 +1,51 @@
+﻿# Byte-compiled files and virtual environments
+*.py
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.venv-linux/
+venv/
+ENV/
+env/
+
+# PyInstaller build and spec artifacts
+*.spec
+build/
+dist/
+
+# Compressed archives, temporary bundles, and logs
+*.zip
+*.tar.gz
+*.7z
+*.log
+*.tmp
+
+# Local code-signing certificates and signature temp files
+*.pfx
+*.cer
+*.pvk
+*.sig
+
+# Release binaries, manifests, and installer metadata
+SystemCleanerPro.exe
+SystemCleanerPro
+version.json
+SHA256SUMS.json
+SHA256SUMS.txt
+*.dtins
+*.tar.xz
+
+# Testing, coverage, and QA cache artifacts
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE and OS metadata
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
